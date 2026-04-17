@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ai-lab1 — AI explained clearly for the real world</title>
+  <meta name="description" content="ai-lab1 explains AI tools, agentic systems, safety, security, and practical workflows for curious professionals, leaders, and builders." />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-soft: #fafafa;
+      --text: #171717;
+      --text-secondary: #4d4d4d;
+      --text-muted: #575757;
+      --line: rgba(0, 0, 0, 0.08);
+      --blue: #0a72ef;
+      --pink: #de1d8d;
+      --red: #ff5b4f;
+      --badge-bg: #ebf5ff;
+      --badge-text: #0068d6;
+      --container: 1180px;
+      --card-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 2px 2px, rgba(0, 0, 0, 0.04) 0px 8px 8px -8px, #fafafa 0px 0px 0px 1px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+      box-shadow: 0px 0px 0px 1px var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #171717 0%, #0a72ef 100%);
+      color: white;
+      font-family: 'Geist Mono', ui-monospace, monospace;
+      font-size: 0.82rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover,
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button-primary {
+      background: #171717;
+      color: #ffffff;
+      box-shadow: var(--card-shadow);
+    }
+
+    .button-secondary {
+      background: #ffffff;
+      color: var(--text);
+      box-shadow: 0px 0px 0px 1px var(--line);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 500;
+      box-shadow: 0px 0px 0px 1px rgba(10, 114, 239, 0.08);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 86px 0 48px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -10% auto auto 50%;
+      width: 720px;
+      height: 420px;
+      transform: translateX(-50%);
+      background: radial-gradient(circle at center, rgba(10, 114, 239, 0.12), transparent 48%),
+                  radial-gradient(circle at 70% 20%, rgba(222, 29, 141, 0.12), transparent 28%),
+                  radial-gradient(circle at 30% 80%, rgba(255, 91, 79, 0.08), transparent 24%);
+      pointer-events: none;
+      filter: blur(18px);
+    }
+
+    .hero-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .hero-copy h1 {
+      margin: 18px 0 18px;
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 0.98;
+      letter-spacing: -0.06em;
+      font-weight: 600;
+      max-width: 10ch;
+    }
+
+    .hero-copy p {
+      max-width: 700px;
+      margin: 0 0 28px;
+      color: var(--text-secondary);
+      font-size: 1.17rem;
+      line-height: 1.75;
+    }
+
+    .hero-note {
+      margin: 18px 0 0;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .stat-card,
+    .feature-card,
+    .article-card,
+    .path-card,
+    .about-panel,
+    .cta-panel,
+    .schedule-card {
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .stat-card {
+      padding: 20px;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+    }
+
+    .stat-card span {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .hero-panel {
+      padding: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+      border-radius: 22px;
+      box-shadow: 0px 0px 0px 1px var(--line), rgba(0, 0, 0, 0.03) 0px 8px 24px -18px;
+    }
+
+    .panel-label,
+    .mini-label {
+      font-family: 'Geist Mono', ui-monospace, monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .panel-label {
+      color: var(--text-muted);
+    }
+
+    .workflow {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .workflow-step {
+      padding: 18px;
+      border-radius: 14px;
+      background: #ffffff;
+      box-shadow: 0px 0px 0px 1px var(--line);
+    }
+
+    .workflow-step h3 {
+      margin: 10px 0 8px;
+      font-size: 1.1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .workflow-step p,
+    .feature-card p,
+    .article-card p,
+    .path-card p,
+    .about-panel p,
+    .cta-panel p,
+    .schedule-card p,
+    .section-intro p {
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .blue { color: var(--blue); }
+    .pink { color: var(--pink); }
+    .red { color: var(--red); }
+
+    section {
+      padding: 34px 0 10px;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.04;
+      letter-spacing: -0.05em;
+      font-weight: 600;
+    }
+
+    .section-intro {
+      max-width: 700px;
+    }
+
+    .feature-grid,
+    .path-grid,
+    .article-grid,
+    .schedule-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .feature-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .path-grid,
+    .schedule-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .article-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .feature-card,
+    .article-card,
+    .path-card,
+    .schedule-card {
+      padding: 24px;
+    }
+
+    .feature-card h3,
+    .article-card h3,
+    .path-card h3,
+    .about-panel h3,
+    .cta-panel h3,
+    .schedule-card h3 {
+      margin: 14px 0 12px;
+      font-size: 1.28rem;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+    }
+
+    .card-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .path-card ol,
+    .schedule-card ol {
+      margin: 16px 0 0 18px;
+      padding: 0;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .article-card .article-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .about-panel,
+    .cta-panel {
+      padding: 28px;
+    }
+
+    .signature {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .signature-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--blue), var(--pink));
+      box-shadow: 0 0 0 6px rgba(10, 114, 239, 0.08);
+    }
+
+    .cta-panel form {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .cta-panel input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 0;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text);
+      font: inherit;
+      box-shadow: 0px 0px 0px 1px var(--line);
+    }
+
+    .footer {
+      padding: 42px 0 56px;
+      margin-top: 26px;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 24px;
+      box-shadow: inset 0 1px 0 0 rgba(0, 0, 0, 0.08);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .feature-grid,
+      .article-grid,
+      .about-grid,
+      .path-grid,
+      .schedule-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy h1 {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        padding-top: 56px;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .button-row,
+      .cta-panel form,
+      .footer-inner {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">A1</span>
+        <span>ai-lab1</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#start-here">Start Here</a>
+        <a href="#topics">Topics</a>
+        <a href="#articles">Articles</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="button-row">
+        <a class="button button-secondary" href="#articles">Read the latest</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Practical AI understanding, clearly explained</span>
+          <h1>AI explained clearly for the real world.</h1>
+          <p>
+            ai-lab1 helps curious professionals, business leaders, and technical builders understand AI
+            without hype, without oversimplifying it, and without losing what matters: safety, security,
+            usefulness, and trust.
+          </p>
+          <div class="button-row">
+            <a class="button button-primary" href="#start-here">Start here</a>
+            <a class="button button-secondary" href="#articles">Explore featured topics</a>
+          </div>
+          <p class="hero-note">
+            Founded by Andrew. Built to help the world understand AI with more clarity, stronger judgment,
+            and a better grasp of security, safety, and real-world use.
+          </p>
+
+          <div class="hero-stats">
+            <article class="stat-card">
+              <strong>Every 4 days</strong>
+              <span>New content designed to steadily build AI fluency and real-world understanding.</span>
+            </article>
+            <article class="stat-card">
+              <strong>Built for trust</strong>
+              <span>Clear explanations of AI systems, safeguards, workflows, and operational tradeoffs.</span>
+            </article>
+            <article class="stat-card">
+              <strong>From theory to use</strong>
+              <span>Readable for professionals, useful for leaders, and still valuable for builders.</span>
+            </article>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Editorial workflow preview">
+          <div class="panel-label">Editorial workflow</div>
+          <div class="workflow">
+            <article class="workflow-step">
+              <div class="mini-label blue">Develop</div>
+              <h3>Clear mental models</h3>
+              <p>We turn abstract AI ideas into practical explanations people can actually use.</p>
+            </article>
+            <article class="workflow-step">
+              <div class="mini-label pink">Preview</div>
+              <h3>Security and safety first</h3>
+              <p>Openclaw, Nemoclaw, Hermes, and agentic systems explained through trust, control, and oversight.</p>
+            </article>
+            <article class="workflow-step">
+              <div class="mini-label red">Ship</div>
+              <h3>Useful content on a reliable cadence</h3>
+              <p>Articles first, then videos and walkthroughs — building a durable AI education brand over time.</p>
+            </article>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="start-here">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-intro">
+            <h2>Start here if you want a better understanding of AI.</h2>
+            <p>
+              Most AI content is either too shallow to be useful or too technical to be approachable.
+              ai-lab1 is designed to close that gap.
+            </p>
+          </div>
+        </div>
+
+        <div class="path-grid">
+          <article class="path-card">
+            <div class="card-kicker">Learning path 01</div>
+            <h3>Understand the landscape</h3>
+            <ol>
+              <li>AI tools vs AI agents vs AI systems</li>
+              <li>What makes an AI system trustworthy</li>
+              <li>How humans should stay in the loop</li>
+            </ol>
+          </article>
+          <article class="path-card">
+            <div class="card-kicker">Learning path 02</div>
+            <h3>Learn the real operational questions</h3>
+            <ol>
+              <li>What is this AI allowed to do?</li>
+              <li>How do we supervise it?</li>
+              <li>How do we verify what happened?</li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="topics">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-intro">
+            <h2>Featured topics for ai-lab1.</h2>
+            <p>
+              The site is built around practical AI literacy, not trend-chasing. These are the themes that will anchor the brand.
+            </p>
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="card-kicker">Topic 01</div>
+            <h3>AI safety and security</h3>
+            <p>Understand guardrails, trust boundaries, privacy, oversight, and how useful AI can also be safer AI.</p>
+          </article>
+          <article class="feature-card">
+            <div class="card-kicker">Topic 02</div>
+            <h3>AI agents and agentic skills</h3>
+            <p>Learn how tool-using systems work, why skills matter, and how orchestration changes what AI can do.</p>
+          </article>
+          <article class="feature-card">
+            <div class="card-kicker">Topic 03</div>
+            <h3>Practical AI literacy</h3>
+            <p>Build strong mental models for models, agents, workflows, risks, and real-world decision-making.</p>
+          </article>
+          <article class="feature-card">
+            <div class="card-kicker">Topic 04</div>
+            <h3>Applied tutorials and walkthroughs</h3>
+            <p>See how tools like Openclaw, Nemoclaw, and Hermes fit into practical, secure AI operations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="articles" style="padding-top: 46px;">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-intro">
+            <h2>First featured articles.</h2>
+            <p>
+              These topics introduce the audience to the ai-lab1 point of view: AI should be clear, practical, and trustworthy.
+            </p>
+          </div>
+        </div>
+
+        <div class="article-grid">
+          <article class="article-card">
+            <div class="card-kicker">Featured article</div>
+            <h3>How Openclaw, Nemoclaw, and Hermes can improve AI security and safety</h3>
+            <p>Why AI usefulness and AI safety are not opposites — and how better structure, better supervision, and better tooling improve both.</p>
+            <div class="article-meta">
+              <span>Introductory pillar</span>
+              <span>Security + Trust</span>
+            </div>
+          </article>
+          <article class="article-card">
+            <div class="card-kicker">Coming next</div>
+            <h3>What are AI agentic skills? A clear introduction</h3>
+            <p>A practical explanation of what "agentic skills" actually mean and why they matter in modern AI systems.</p>
+            <div class="article-meta">
+              <span>Core concept</span>
+              <span>Agents + Skills</span>
+            </div>
+          </article>
+          <article class="article-card">
+            <div class="card-kicker">Editorial direction</div>
+            <h3>AI tools vs AI agents vs AI systems: what is the difference?</h3>
+            <p>The kind of foundational clarity piece that helps readers think better before they buy into hype or fear.</p>
+            <div class="article-meta">
+              <span>Foundational piece</span>
+              <span>AI Literacy</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-intro">
+            <h2>How ai-lab1 will publish.</h2>
+            <p>
+              Consistency matters more than bursts of activity. The operating system is built around one high-quality publish every four days.
+            </p>
+          </div>
+        </div>
+
+        <div class="schedule-grid">
+          <article class="schedule-card">
+            <div class="card-kicker">Publishing cycle</div>
+            <h3>The 4-day cadence</h3>
+            <ol>
+              <li>Choose the topic and define the audience promise</li>
+              <li>Draft the article and refine the explanation</li>
+              <li>Edit, package, and create supporting assets</li>
+              <li>Publish, distribute, and learn from audience response</li>
+            </ol>
+          </article>
+          <article class="schedule-card">
+            <div class="card-kicker">Media roadmap</div>
+            <h3>Articles first, videos shortly after</h3>
+            <p>
+              The website launches with strong written content first. A few weeks later, each winning article can become a talking-head video,
+              a voiceover walkthrough, and short-form clips.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <article class="about-panel">
+          <div class="card-kicker">About ai-lab1</div>
+          <h3>Built to make AI understandable without dumbing it down.</h3>
+          <p>
+            ai-lab1 exists to help people understand AI in a practical, trustworthy way. The goal is simple:
+            explain AI so professionals, leaders, and builders can make better decisions, use better tools,
+            and understand the tradeoffs that matter.
+          </p>
+          <div class="signature">
+            <span class="signature-dot"></span>
+            <span>Founded by Andrew — explained with clarity, built for trust.</span>
+          </div>
+        </article>
+
+        <article class="cta-panel">
+          <div class="card-kicker">Stay in the loop</div>
+          <h3>Get new AI insights every few days.</h3>
+          <p>
+            Join the ai-lab1 list for new articles, practical explainers, and future videos on AI safety,
+            agents, workflows, and responsible real-world use.
+          </p>
+          <form>
+            <input type="email" placeholder="Enter your email" aria-label="Email address" />
+            <a class="button button-primary" href="#top">Subscribe</a>
+          </form>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>ai-lab1</strong><br />
+        Practical AI understanding, clearly explained.
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#start-here">Start Here</a>
+        <a href="#topics">Topics</a>
+        <a href="#articles">Articles</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
